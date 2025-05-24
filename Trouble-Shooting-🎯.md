@@ -1,5 +1,3 @@
-Welcome to the AGVengers Trouble Shooting!
-
 ## 🎨 색 인식 관련 
 아직 트러블이 없습니다! 😊
 
