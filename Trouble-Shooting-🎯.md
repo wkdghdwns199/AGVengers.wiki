@@ -24,7 +24,7 @@ client.unsubscribe(COMMAND_TOPIC) # 구독 취소
 exit_event.set() # 이벤트 종료 표시
 ```
 
-## Raspberry Pi 관련
+## 🦾 Raspberry Pi 관련
 ### 📌 GUI 프로그램과 AGV 동작 프로그램을 자동으로 실행시키고 싶어요!
 ```
 sudo chmod +x /home/pi/AGVengers/pjt/mainwindow.py (mainwindow.py 경로)
@@ -56,7 +56,7 @@ sudo reboot
 ```
 
 
-## UI 관련
+## 🖌️ UI 관련
 
 ### 📌 Raspberry Pi에서 자동으로 실행시킨 GUI 프로그램이 밑이 짤려서 나온다.
 - 위의 작업 표시줄을 다음과 같이 없애면 된다.
