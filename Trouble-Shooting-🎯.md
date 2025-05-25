@@ -24,6 +24,36 @@ client.unsubscribe(COMMAND_TOPIC) # 구독 취소
 exit_event.set() # 이벤트 종료 표시
 ```
 
+## Raspberry Pi 관련
+### 📌 GUI 프로그램과 AGV 동작 프로그램을 자동으로 실행시키고 싶어요!
+```
+sudo chmod +x /home/pi/AGVengers/pjt/mainwindow.py (mainwindow.py 경로)
+
+
+# /etc/systemd/system/agvengers.service 파일 생성 후 밑에 내용 작
+[Unit]
+Description=AGVengers GUI
+After=graphical.target
+
+[Service]
+User=pi
+Environment=DISPLAY=:0
+ExecStart=/usr/bin/python3 /home/pi/AGVengers/pjt/mainwindow.py
+Restart=on-failure
+
+[Install]
+WantedBy=graphical.target
+
+
+# 서비스 등록 및 활성화
+sudo systemctl daemon-reload
+sudo systemctl enable agvengers.service
+sudo systemctl start agvengers.service   # 지금 바로 실행해 보고 싶다면
+
+# 재부팅 후 확인 
+sudo reboot
+
+```
 
 
 ## UI 관련
