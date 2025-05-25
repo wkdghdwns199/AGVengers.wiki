@@ -24,13 +24,41 @@ client.unsubscribe(COMMAND_TOPIC) # 구독 취소
 exit_event.set() # 이벤트 종료 표시
 ```
 
+## 🤖 AGV 관련
+### 📌 AGV의 메인 코드가 AGV 로봇을 부팅시켰을 때 바로 시작되지 않고, 설정하려고 하니 매우 어려웠다.
+- jupyterlab 에서 돌아가는 코드에서 jetbot이 pip install 이 되지 않는 것이라 직접 다운 받아보았다.
+- 이 외에도 다른 애들을 설치 받아야 했다. 정리하자면 JetBot 관련 모든 라이브러리를 스스로 받아야 한다 😒 ;;
+```
+# 1. 홈 디렉토리로 이동
+cd ~
+
+# 2. JetBot 파이썬 패키지 소스 받기
+git clone https://github.com/NVIDIA-AI-IOT/jetbot.git
+
+# 3. 설치
+cd jetbot
+sudo python3 setup.py install
+
+sudo python3 -m pip install traitlets
+
+sudo python3 -m pip install \
+  ipywidgets \
+  traitlets \
+  torch \
+  torchvision \
+  numpy \
+  PILLOW \
+  jetcam
+
+```
+
 ## 🦾 Raspberry Pi 관련
-### 📌 GUI 프로그램과 AGV 동작 프로그램을 자동으로 실행시키고 싶어요!
+### 📌 GUI 프로그램과 AGV 동작 프로그램을, 하드웨어를 부팅 시켰을 때 자동 실행시키고 싶어요!
 ```
 sudo chmod +x /home/pi/AGVengers/pjt/mainwindow.py (mainwindow.py 경로)
 
 
-# /etc/systemd/system/agvengers.service 파일 생성 후 밑에 내용 작
+# /etc/systemd/system/agvengers.service 파일 생성 후 밑에 내용 적기
 [Unit]
 Description=AGVengers GUI
 After=graphical.target
