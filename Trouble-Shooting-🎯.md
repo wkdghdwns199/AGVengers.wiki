@@ -30,10 +30,10 @@ exit_event.set() # 이벤트 종료 표시
 - 이 외에도 다른 애들을 설치 받아야 했다. 정리하자면 JetBot 관련 모든 라이브러리를 스스로 받아야 한다 😒 ;;
 ```
 # 1. 홈 디렉토리로 이동
-cd ~
+cd ~/JETANK
 
 # 2. JetBot 파이썬 패키지 소스 받기
-git clone https://github.com/NVIDIA-AI-IOT/jetbot.git
+sudo git clone https://github.com/NVIDIA-AI-IOT/jetbot.git
 
 # 3. 설치
 cd jetbot
@@ -41,14 +41,20 @@ sudo python3 setup.py install
 
 sudo python3 -m pip install traitlets
 
-sudo python3 -m pip install \
-  ipywidgets \
-  traitlets \
-  torch \
-  torchvision \
-  numpy \
-  PILLOW \
-  jetcam
+sudo python3 -m pip install ipywidgets traitlets torch torchvision numpy PILLOW 
+
+```
+jetcam도 필요한데 설치가 안되니까 다시 해줬다.
+
+```
+cd ~/JETANK
+git clone https://github.com/NVIDIA-AI-IOT/jetcam
+cd jetcam
+```
+아직 안 끝났다. 에러 넘어서 에러...
+
+```
+sudo python3 -m pip install pyserial
 
 ```
 
