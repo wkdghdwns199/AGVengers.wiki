@@ -24,3 +24,18 @@ client.unsubscribe(COMMAND_TOPIC) # 구독 취소
 exit_event.set() # 이벤트 종료 표시
 ```
 
+
+
+## UI 관련
+
+### 📌 Raspberry Pi에서 자동으로 실행시킨 GUI 프로그램이 밑이 짤려서 나온다.
+- 위의 작업 표시줄을 다음과 같이 없애면 된다.
+
+```
+sudo vi /home/pi(아니면 사용자 이름)/.config/wf-panel-pi.ini
+
+# 맨 밑에 다음 문구 추가
+autohide=true
+autohide_duration=500
+```
+
